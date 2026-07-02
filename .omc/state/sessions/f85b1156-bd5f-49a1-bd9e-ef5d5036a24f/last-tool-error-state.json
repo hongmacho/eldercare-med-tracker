@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"npm ls typescript 2>&1\"}",
+  "error": "Exit code 1\neldercare-med-tracker@0.1.0 /Users/hongpaul/develop/project-persnol/claude-auto-idea/projects/eldercare-med-tracker\n└── (empty)",
+  "timestamp": "2026-07-02T01:55:22.624Z",
+  "retry_count": 1
+}
