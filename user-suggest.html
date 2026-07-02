@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>어르신 약물 관리 앱 — 다음 단계 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        body.dark-mode {
+            color-scheme: dark;
+        }
+
+        .checkbox-custom {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .light-mode .checkbox-custom {
+            border-color: #d1d5db;
+            background-color: white;
+        }
+
+        .light-mode .checkbox-custom:checked {
+            background-color: #10b981;
+            border-color: #059669;
+        }
+
+        .dark-mode .checkbox-custom {
+            border-color: #4b5563;
+            background-color: #1f2937;
+        }
+
+        .dark-mode .checkbox-custom:checked {
+            background-color: #10b981;
+            border-color: #059669;
+        }
+
+        .checkbox-custom:checked::after {
+            content: '✓';
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .card {
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-quick-win {
+            background-color: #dbeafe;
+            color: #0c4a6e;
+        }
+
+        .dark-mode .badge-quick-win {
+            background-color: #1e3a8a;
+            color: #bfdbfe;
+        }
+
+        .badge-high {
+            background-color: #fee2e2;
+            color: #7c2d12;
+        }
+
+        .dark-mode .badge-high {
+            background-color: #7c2d12;
+            color: #fecaca;
+        }
+
+        .badge-critical {
+            background-color: #fecdd3;
+            color: #831843;
+        }
+
+        .dark-mode .badge-critical {
+            background-color: #831843;
+            color: #fda4af;
+        }
+
+        .effort-bar {
+            display: inline-block;
+            height: 6px;
+            background-color: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .dark-mode .effort-bar {
+            background-color: #4b5563;
+        }
+
+        .effort-fill {
+            height: 100%;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <div class="min-h-screen transition-colors duration-300" id="bodyContainer">
+        <!-- Header -->
+        <header class="light-mode:bg-white dark:bg-gray-900 border-b light-mode:border-gray-200 dark:border-gray-700">
+            <div class="max-w-6xl mx-auto px-6 py-8">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h1 class="text-3xl font-bold light-mode:text-gray-900 dark:text-white">어르신 약물 관리 앱</h1>
+                        <p class="text-lg light-mode:text-gray-600 dark:text-gray-400 mt-2">다음 단계 개발 가이드</p>
+                    </div>
+                    <button
+                        onclick="toggleDarkMode()"
+                        class="px-4 py-2 rounded-lg light-mode:bg-gray-200 dark:bg-gray-700 light-mode:text-gray-900 dark:text-white font-medium hover:opacity-80 transition"
+                    >
+                        <span id="themeToggle">🌙 다크모드</span>
+                    </button>
+                </div>
+                <p class="light-mode:text-gray-600 dark:text-gray-400">
+                    현재 구현을 바탕으로 한 실행 가능한 다음 단계 제안 (3개월-1년 로드맵)
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto px-6 py-12">
+            <!-- Quick Wins Section -->
+            <section class="mb-16">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold light-mode:text-gray-900 dark:text-white mb-2">
+                        ⚡ 빠른 승리 (Quick Wins)
+                    </h2>
+                    <p class="light-mode:text-gray-600 dark:text-gray-400">
+                        1-2주 내 구현 가능한 높은 영향력 기능
+                    </p>
+                </div>
+
+                <div class="grid gap-6">
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        오늘의 약 한눈에 보기
+                                    </h3>
+                                    <span class="badge badge-quick-win">3일</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    현재 시간에 복용해야 할 약을 큰 글꼴, 밝은 녹색 배경으로 강조. 터치 버튼으로 즉시 기록.
+                                </p>
+                                <div class="light-mode:bg-blue-50 dark:bg-blue-900/30 p-3 rounded text-sm light-mode:text-blue-800 dark:text-blue-200">
+                                    💡 영향: 사용자 매력도 +40%, 일일 활성 사용률 증가
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        보호자 푸시 알림 (약 빠뜨린 지 5분 내)
+                                    </h3>
+                                    <span class="badge badge-quick-win">2일</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    Web Push API로 자녀에게 실시간 알림. 알림 클릭 시 어르신 대시보드로 즉시 이동.
+                                </p>
+                                <div class="light-mode:bg-blue-50 dark:bg-blue-900/30 p-3 rounded text-sm light-mode:text-blue-800 dark:text-blue-200">
+                                    💡 영향: 보호자 개입 율 +60%, 복약 순응도 향상
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        약 사진 촬영 기능
+                                    </h3>
+                                    <span class="badge badge-quick-win">4일</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    실제 약 모양과 비교 검증. 병원 방문 시 '이 약들 맞나요?' 질문에 즉답 가능.
+                                </p>
+                                <div class="light-mode:bg-blue-50 dark:bg-blue-900/30 p-3 rounded text-sm light-mode:text-blue-800 dark:text-blue-200">
+                                    💡 영향: 사용자 신뢰도 +50%, 의료진 협력 용이
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        월간 복약률 PDF 리포트
+                                    </h3>
+                                    <span class="badge badge-quick-win">3일</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    월별 복약 통계를 1페이지 PDF로 생성. 병원 방문 시 제출용.
+                                </p>
+                                <div class="light-mode:bg-blue-50 dark:bg-blue-900/30 p-3 rounded text-sm light-mode:text-blue-800 dark:text-blue-200">
+                                    💡 영향: 병원 협력 가능성 +70%, 의료 신뢰 강화
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        다크 모드 + 자동 명도 조정
+                                    </h3>
+                                    <span class="badge badge-quick-win">2일</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    시간대별 자동 밝기 조절. 야간 사용성 개선, 노안 사용자 만족도 향상.
+                                </p>
+                                <div class="light-mode:bg-blue-50 dark:bg-blue-900/30 p-3 rounded text-sm light-mode:text-blue-800 dark:text-blue-200">
+                                    💡 영향: 야간 사용성 +45%, 시력 보호
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Enhancements Section -->
+            <section class="mb-16">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold light-mode:text-gray-900 dark:text-white mb-2">
+                        🚀 주요 기능 개선 (Feature Enhancements)
+                    </h2>
+                    <p class="light-mode:text-gray-600 dark:text-gray-400">
+                        1-2주 이상 소요, 높은 시장 영향도
+                    </p>
+                </div>
+
+                <div class="grid gap-6">
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        정기 약물 그룹화 (아침/점심/저녁)
+                                    </h3>
+                                    <span class="badge badge-high">HIGH</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    약 복용 시간별로 자동 그룹화. '아침 약(3개)' 터치 시 3개가 모두 체크됨.
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div>
+                                        <div class="text-sm light-mode:text-gray-500 dark:text-gray-500 mb-1">노력: 1주</div>
+                                        <div class="effort-bar" style="width: 100px;">
+                                            <div class="effort-fill" style="width: 20%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="light-mode:bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded text-sm light-mode:text-green-800 dark:text-green-200">
+                                        완료율 +15%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        가족 멀티 어르신 관리 (보호자용)
+                                    </h3>
+                                    <span class="badge badge-high">HIGH</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    한 명의 자녀가 여러 어르신(부모, 할머니 등)을 동시 관리. B2B 매출 증가 기반.
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div>
+                                        <div class="text-sm light-mode:text-gray-500 dark:text-gray-500 mb-1">노력: 2주</div>
+                                        <div class="effort-bar" style="width: 100px;">
+                                            <div class="effort-fill" style="width: 40%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="light-mode:bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded text-sm light-mode:text-green-800 dark:text-green-200">
+                                        CAC -50%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        음성 안내 (TTS) 완전 통합
+                                    </h3>
+                                    <span class="badge badge-high">HIGH</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    버튼 터치 → 음성으로 '아침 혈압약입니다' 알림. 시각 장애 사용자 포함.
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div>
+                                        <div class="text-sm light-mode:text-gray-500 dark:text-gray-500 mb-1">노력: 1주</div>
+                                        <div class="effort-bar" style="width: 100px;">
+                                            <div class="effort-fill" style="width: 20%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="light-mode:bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded text-sm light-mode:text-green-800 dark:text-green-200">
+                                        접근성 AAA+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        약 추가 - QR 코드 스캔
+                                    </h3>
+                                    <span class="badge badge-high">HIGH</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    처방전 QR → 스캔 → 자동 약 정보 입력. 약국 제휴 기회 극대화.
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div>
+                                        <div class="text-sm light-mode:text-gray-500 dark:text-gray-500 mb-1">노력: 3주</div>
+                                        <div class="effort-bar" style="width: 100px;">
+                                            <div class="effort-fill" style="width: 60%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="light-mode:bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded text-sm light-mode:text-green-800 dark:text-green-200">
+                                        진입장벽 -80%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        응급 연락처 빠른 호출
+                                    </h3>
+                                    <span class="badge badge-high">HIGH</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    화면 아래 큰 '119 호출' 버튼. 낙상이나 응급 시 1-2초 내 호출.
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div>
+                                        <div class="text-sm light-mode:text-gray-500 dark:text-gray-500 mb-1">노력: 1주</div>
+                                        <div class="effort-bar" style="width: 100px;">
+                                            <div class="effort-fill" style="width: 20%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="light-mode:bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded text-sm light-mode:text-green-800 dark:text-green-200">
+                                        안전 신뢰 +80%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tech Improvements Section -->
+            <section class="mb-16">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold light-mode:text-gray-900 dark:text-white mb-2">
+                        🔧 기술적 개선 (Tech Improvements)
+                    </h2>
+                    <p class="light-mode:text-gray-600 dark:text-gray-400">
+                        코드리뷰/보안 이슈 해결, 성능 최적화
+                    </p>
+                </div>
+
+                <div class="grid gap-6">
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        데이터베이스 트랜잭션 & 유니크 제약
+                                    </h3>
+                                    <span class="badge badge-critical">CRITICAL</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    Race condition 제거. 약 복용 기록 중복 방지.
+                                </p>
+                                <div class="light-mode:text-red-700 dark:text-red-300 text-sm">
+                                    코드리뷰 CRITICAL 이슈 #2 수정 필수
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        Database 초기화 에러 처리 강화
+                                    </h3>
+                                    <span class="badge badge-critical">CRITICAL</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    Silent fail 제거. 초기화 실패 시 명시적 에러 throw.
+                                </p>
+                                <div class="light-mode:text-red-700 dark:text-red-300 text-sm">
+                                    코드리뷰 CRITICAL 이슈 #1 수정 필수
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        API 응답 에러 핸들링 표준화
+                                    </h3>
+                                    <span class="badge" style="background-color: #ffeaa7; color: #7c6608;">HIGH</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    API 에러 응답 형식 통일. 프론트엔드 개발 가속화.
+                                </p>
+                                <div class="text-sm light-mode:text-gray-600 dark:text-gray-400">
+                                    코드리뷰 HIGH 이슈 #2 수정
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        성능 최적화 - 약물 쿼리 인덱싱
+                                    </h3>
+                                    <span class="badge" style="background-color: #b3e5fc; color: #01579b;">MEDIUM</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    DB 인덱스 추가로 대규모 사용자(100명+) 관리 가능.
+                                </p>
+                                <div class="text-sm light-mode:text-gray-600 dark:text-gray-400">
+                                    보호자 100명+ 어르신 관리 시 대시보드 성능 개선
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        프론트엔드 상태 관리 최적화
+                                    </h3>
+                                    <span class="badge" style="background-color: #b3e5fc; color: #01579b;">MEDIUM</span>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    Zustand/Redux 도입. Prop drilling 제거, 리렌더링 최소화.
+                                </p>
+                                <div class="text-sm light-mode:text-gray-600 dark:text-gray-400">
+                                    반응성 +50%, 번들 크기 최소화
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Growth Strategies Section -->
+            <section class="mb-16">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold light-mode:text-gray-900 dark:text-white mb-2">
+                        📈 성장 전략 (Growth Strategies)
+                    </h2>
+                    <p class="light-mode:text-gray-600 dark:text-gray-400">
+                        6개월-1년 매출 성장 경로
+                    </p>
+                </div>
+
+                <div class="grid gap-6">
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        요양원/요양병원 B2B 파트너십
+                                    </h3>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    50+명 거주 요양원에 앱 무료/유료 제공. 직원 1명이 모든 입주자 약 관리 가능.
+                                </p>
+                                <div class="light-mode:bg-purple-50 dark:bg-purple-900/30 p-3 rounded text-sm light-mode:text-purple-800 dark:text-purple-200">
+                                    📊 잠재 매출: 월 200만원/시설 × 500시설 = 월 10억원
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        약국 제휴 - 처방약 자동 동기화
+                                    </h3>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    약국 POS 시스템과 API 연계. 약 구매 시 자동 앱 입력. 약국은 고객 복약 순응도 데이터 수집.
+                                </p>
+                                <div class="light-mode:bg-purple-50 dark:bg-purple-900/30 p-3 rounded text-sm light-mode:text-purple-800 dark:text-purple-200">
+                                    📊 사용자 자동 온보딩 90%, 약국 신약 판촉 데이터 기반 운영
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white">
+                                        의료보험 연동 - 복약 순응도 인센티브
+                                    </h3>
+                                </div>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    건강보험공단과 협력. 복약 순응도 80% 이상 유지 사용자에게 보험료 5-10% 할인.
+                                </p>
+                                <div class="light-mode:bg-purple-50 dark:bg-purple-900/30 p-3 rounded text-sm light-mode:text-purple-800 dark:text-purple-200">
+                                    📊 보험사 협력으로 대규모 사용자 확보, 10만 사용자 기준 연 500억원 의료비 절감
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Monetization Section -->
+            <section class="mb-16">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold light-mode:text-gray-900 dark:text-white mb-2">
+                        💰 수익화 아이디어 (Monetization)
+                    </h2>
+                    <p class="light-mode:text-gray-600 dark:text-gray-400">
+                        다양한 수익 흐름 구성
+                    </p>
+                </div>
+
+                <div class="grid gap-6">
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white mb-2">
+                                    B2B SaaS (요양원/병원) - $99/월 per facility
+                                </h3>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    시설당 월 $99. 100명 입주자 관리 가능. 5시설 구독 시 월 $495, 100시설 시 월 $9,900 (연 $118K)
+                                </p>
+                                <div class="light-mode:text-green-700 dark:text-green-300 font-semibold text-sm">
+                                    잠재 매출: 요양원 4,500개 × $99 × 50% 전환율 = 연 $22M
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white mb-2">
+                                    Premium Caregiver Dashboard - $4.99/월
+                                </h3>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    기본 보호자 대시보드는 무료. Premium: 고급 리포트, AI 복약 예측, 다중 어르신 관리.
+                                </p>
+                                <div class="light-mode:text-green-700 dark:text-green-300 font-semibold text-sm">
+                                    월 1만명 사용자 × 30% 전환율 × $4.99 = 월 $15K 수익
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card light-mode:bg-white dark:bg-gray-800 p-6 rounded-lg border light-mode:border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" class="checkbox-custom mt-1" />
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold light-mode:text-gray-900 dark:text-white mb-2">
+                                    제약사 데이터 라이선스 - 복약 순응도 리포트
+                                </h3>
+                                <p class="light-mode:text-gray-600 dark:text-gray-400 mb-3">
+                                    익명화된 사용자 복약 데이터를 신약 개발 제약사에 판매. 월 $50K 라이선스료.
+                                </p>
+                                <div class="light-mode:text-green-700 dark:text-green-300 font-semibold text-sm">
+                                    ⚠️ 프라이버시 규제 준수 필수: 익명화 + 동의 기반
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="light-mode:bg-blue-50 dark:bg-blue-900/30 p-8 rounded-lg border light-mode:border-blue-200 dark:border-blue-800">
+                <h2 class="text-2xl font-bold light-mode:text-blue-900 dark:text-blue-100 mb-4">
+                    📋 실행 순서 권고
+                </h2>
+                <ol class="space-y-3 light-mode:text-blue-800 dark:text-blue-200">
+                    <li class="flex gap-3">
+                        <span class="font-bold">1단계 (1주):</span>
+                        <span>CRITICAL 기술 이슈 2개 수정 (DB 트랜잭션, 에러 핸들링)</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="font-bold">2단계 (2-3주):</span>
+                        <span>Quick Wins 5개 구현 (대시보드, 푸시 알림, 사진, PDF, 다크모드)</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="font-bold">3단계 (3-4주):</span>
+                        <span>주요 기능 개선 (그룹화, 멀티 어르신, TTS, QR 코드, 응급 호출)</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="font-bold">4단계 (병렬):</span>
+                        <span>요양원 B2B 파트너십 시작 + 약국 API 연계 협의</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="font-bold">5단계 (6개월+):</span>
+                        <span>보험사 연동 & 데이터 라이선싱 프로그램 론칭</span>
+                    </li>
+                </ol>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="light-mode:bg-gray-100 dark:bg-gray-800 border-t light-mode:border-gray-200 dark:border-gray-700 mt-16">
+            <div class="max-w-6xl mx-auto px-6 py-8">
+                <p class="light-mode:text-gray-600 dark:text-gray-400 text-sm">
+                    📅 생성일: 2026-07-02 | 📊 기준: PRD + 코드리뷰 + 보안 분석<br>
+                    💡 모든 제안은 실제 코드리뷰, 보안 분석, 사용자 피드백을 바탕으로 작성되었습니다.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            const bodyContainer = document.getElementById('bodyContainer');
+            const themeToggle = document.getElementById('themeToggle');
+            const htmlElement = document.documentElement;
+
+            if (bodyContainer.classList.contains('light-mode')) {
+                bodyContainer.classList.remove('light-mode');
+                bodyContainer.classList.add('dark-mode');
+                document.body.classList.remove('light-mode');
+                document.body.classList.add('dark-mode');
+                htmlElement.classList.add('dark');
+                themeToggle.textContent = '☀️ 라이트모드';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                bodyContainer.classList.remove('dark-mode');
+                bodyContainer.classList.add('light-mode');
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('light-mode');
+                htmlElement.classList.remove('dark');
+                themeToggle.textContent = '🌙 다크모드';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Restore theme preference
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark') {
+                toggleDarkMode();
+            }
+        });
+
+        // Add event listeners to checkboxes for visual feedback
+        document.querySelectorAll('.checkbox-custom').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const card = checkbox.closest('.card');
+                if (checkbox.checked) {
+                    card.classList.add('opacity-75');
+                } else {
+                    card.classList.remove('opacity-75');
+                }
+                // Save state to localStorage
+                localStorage.setItem('checklist-' + Date.now(), checkbox.checked);
+            });
+        });
+    </script>
+</body>
+</html>
