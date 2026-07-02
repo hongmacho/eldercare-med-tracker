@@ -38,7 +38,6 @@ export default function AddMedicationPage() {
 
     try {
       // 향후 실제 API 호출로 변경
-      console.log('약물 추가:', formData)
       alert('약물이 추가되었습니다')
       router.push('/elderly/dashboard')
     } catch {

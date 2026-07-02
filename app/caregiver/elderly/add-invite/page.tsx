@@ -23,7 +23,6 @@ export default function AddInvitePage() {
 
     try {
       // 향후 실제 API 호출로 변경
-      console.log('초대 코드로 어르신 추가:', invitationCode)
       setSuccess('어르신이 추가되었습니다!')
       setInvitationCode('')
     } catch {

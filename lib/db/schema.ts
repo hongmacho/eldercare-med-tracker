@@ -59,6 +59,11 @@ export const medicationLogs = sqliteTable(
       table.elderlyId,
       table.takenAt
     ),
+    idxUniqueDailyMed: index('idx_unique_daily_med').on(
+      table.medicationId,
+      table.elderlyId,
+      table.takenAt
+    ),
   })
 )
 

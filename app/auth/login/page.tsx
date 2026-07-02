@@ -14,7 +14,7 @@ export default function LoginPage() {
 
     try {
       // 향후 실제 인증 로직으로 변경
-      console.log('로그인 시도:', phoneNumber)
+      // API 호출 예정
     } catch {
       setError('로그인 중 오류가 발생했습니다.')
     } finally {
